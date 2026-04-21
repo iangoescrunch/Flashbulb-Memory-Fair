@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashbulb Memories: Vivid, Confident, and Surprisingly Fallible</title>
+<style>
+  :root {
+    --ink: #1a1a18;
+    --ink-muted: #3d3d38;
+    --ink-light: #6b6b63;
+    --paper: #faf8f3;
+    --paper-warm: #f4f1e8;
+    --rule: #c8c4b4;
+    --accent: #2c4a6e;
+    --accent-hover: #1a3050;
+    --margin-note: #7a6e5a;
+    --font-body: Georgia, 'Times New Roman', serif;
+    --font-meta: Calibri, 'Lucida Sans Unicode', Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 18px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Page shell ── */
+  .page-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ── Running head strip ── */
+  .running-head {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 0.55rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .running-head .rh-title {
+    font-family: var(--font-meta);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    font-weight: 300;
+  }
+  .running-head .rh-nav {
+    display: flex;
+    gap: 1.4rem;
+  }
+  .running-head .rh-nav a {
+    font-family: var(--font-meta);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .running-head .rh-nav a:hover { color: var(--accent); }
+
+  /* ── Title page ── */
+  .title-page {
+    padding: 5rem 0 4rem;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 4rem;
+  }
+  .title-page h1 {
+    font-family: var(--font-body);
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 620px;
+    margin: 0 auto 2.2rem;
+    letter-spacing: -0.01em;
+  }
+  .title-page .authors {
+    font-family: var(--font-meta);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+  .title-page .affiliation {
+    font-family: var(--font-meta);
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 0.3rem;
+  }
+  .title-page .course-info {
+    font-family: var(--font-meta);
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    margin-top: 1.5rem;
+  }
+  .title-page .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--rule);
+    margin: 1.8rem auto;
+  }
+
+  /* ── Section heading ── */
+  .section-title {
+    font-family: var(--font-body);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Body text ── */
+  .body-section {
+    margin-bottom: 4.5rem;
+  }
+
+  .body-section p {
+    font-size: 1rem;
+    text-indent: 2.5em;
+    margin-bottom: 0;
+    hyphens: auto;
+    text-align: justify;
+  }
+  .body-section p + p { margin-top: 0; }
+
+  /* ── Inline citation links ── */
+  a.cite {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent);
+    transition: border-color 0.15s, color 0.15s;
+  }
+  a.cite:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ── References ── */
+  .references-section {
+    border-top: 1px solid var(--rule);
+    padding-top: 3rem;
+    margin-bottom: 5rem;
+  }
+  .ref-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--paper-warm);
+    scroll-margin-top: 80px;
+  }
+  .ref-entry:last-child { border-bottom: none; }
+
+  .ref-citation {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    padding-left: 2.5em;
+    text-indent: -2.5em;
+    margin-bottom: 0.9rem;
+    color: var(--ink-muted);
+  }
+  .ref-citation em { font-style: italic; }
+  .ref-citation a {
+    color: var(--accent);
+    text-decoration: none;
+    word-break: break-all;
+    font-size: 0.9em;
+  }
+  .ref-citation a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+
+  .ref-annotation {
+    font-size: 0.92rem;
+    line-height: 1.75;
+    color: var(--ink-muted);
+    padding-left: 1.2rem;
+    border-left: 2px solid var(--rule);
+
+
+  /* ── Annotation label ── */
+  .annot-label {
+    display: block;
+    font-family: var(--font-meta);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 0.4rem;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem 0 3rem;
+    text-align: center;
+  }
+  footer p {
+    font-family: var(--font-meta);
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    html { font-size: 16px; }
+    .title-page h1 { font-size: 1.5rem; }
+    .running-head .rh-nav { display: none; }
+    .page-wrap { padding: 0 1.2rem; }
+  }
+
+  /* ── Fade-in on load ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .title-page { animation: fadeUp 0.7s ease both; }
+  .body-section { animation: fadeUp 0.7s 0.15s ease both; }
+  .references-section { animation: fadeUp 0.7s 0.25s ease both; }
+
+  /* ── Highlight target reference ── */
+  .ref-entry:target {
+    background: #f0ece0;
+    border-radius: 4px;
+    padding: 1rem;
+    margin: -1rem;
+    transition: background 1.5s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="running-head page-wrap">
+  <span class="rh-title">Flashbulb Memories</span>
+  <nav class="rh-nav">
+    <a href="#paper">Paper</a>
+    <a href="#references">References</a>
+  </nav>
+</div>
+
+<main class="page-wrap">
+
+  <!-- Title Page -->
+  <div class="title-page">
+    <h1>Flashbulb Memories: Vivid, Confident, and Surprisingly Fallible</h1>
+    <div class="divider"></div>
+    <p class="authors">Allyson Riddles, Brooke Daniels, Ian McDermid, &amp; Jonathon Atkins</p>
+    <p class="affiliation">Psychology Department | University of Central Oklahoma</p>
+    <p class="course-info">Memory Fair, Spring 2026</p>
+  </div>
+
+  <!-- Body -->
+  <section class="body-section" id="paper">
+    <h2 class="section-title">Flashbulb Memories: Vivid, Confident, and Surprisingly Fallible</h2>
+
+    <p>On the morning of September 12, 2001, researchers at Emory University distributed a questionnaire asking students how they had first heard about the 9/11 attacks. One day after the disaster, they had baseline accounts for hundreds of participants. Weeks, months, and years later, they asked the same question again. The memories had changed substantially, yet the people holding them remained certain they had not (<a href="#talarico2003" class="cite">Talarico &amp; Rubin, 2003</a>).</p>
+
+    <p>This pattern of high confidence paired with demonstrable inaccuracy sits at the center of nearly five decades of research on flashbulb memories (FBMs). <a href="#brown1977" class="cite">Brown and Kulik (1977)</a> coined the term to describe the vivid, detailed recollections people form of the circumstances in which they first heard surprising and consequential news. Where were you? What were you doing? Who told you? How did you feel? These reception-context memories feel permanent, almost photographic. Brown and Kulik proposed a special neurological encoding mechanism, borrowing Livingston's (1967) "Now Print!" model, triggered by high surprise and consequentiality, arguing the resulting memories were uniquely durable and accurate. The research that followed spent the next half century testing that claim.</p>
+
+    <p>The first systematic challenge came from <a href="#neisser1992" class="cite">Neisser and Harsch (1992)</a>, who had the methodological advantage of ground truth. They collected Challenger explosion accounts within 24 hours of the disaster and retested the same participants 2.5 years later. None of the enduring memories was entirely correct; 25% scored zero on all major attributes, including where they were, what they were doing, and who told them. Mean confidence at retest was 4.17 out of 5. When participants were shown their own original handwritten reports, most expressed genuine surprise and still could not recover the original memory. The errors were not gaps. They were replacements, stable and confidently held. Neisser and Harsch introduced the concept of the "wrong time slice" to explain many of these errors: participants were remembering real events from around the time of the disaster, misattributed to the moment of first hearing the news.</p>
+
+    <p><a href="#talarico2003" class="cite">Talarico and Rubin (2003)</a> extended this finding with a crucial refinement. By comparing 9/11 flashbulb memories directly against matched everyday memories collected at the same time, they demonstrated that both memory types declined in consistency at equivalent rates over 32 weeks. The difference was not in accuracy. It was in confidence. Confidence in everyday memories fell alongside consistency. Confidence in flashbulb memories remained elevated throughout, decoupled from the actual consistency of the account. <a href="#talarico2007" class="cite">Talarico and Rubin (2007)</a> formalized this as the revisionary position: FBMs are special in phenomenology, not accuracy. They feel more vivid, more recollective, more certain, but they are not objectively better preserved.</p>
+
+    <p>The largest longitudinal test of this conclusion is <a href="#hirst2015" class="cite">Hirst et al. (2015)</a>, which tracked 9/11 flashbulb memories across four assessments over ten years. Rapid forgetting occurred within the first year, after which consistency stabilized. Confidence remained high across the entire decade regardless of consistency level. Inconsistent memories were more likely to be repeated than corrected across assessments. Once an error entered the account, it tended to stay, reinforced by rehearsal rather than revised by reflection.</p>
+
+    <p>The encoding literature offers a mechanistic explanation for this pattern. <a href="#easterbrook1959" class="cite">Easterbrook (1959)</a> established that high arousal narrows the attentional spotlight, concentrating processing on central features at the expense of peripheral detail. <a href="#mather2011" class="cite">Mather and Sutherland (2011)</a> formalized this as arousal-biased competition: emotionally significant stimuli win encoding resources while surrounding contextual elements lose them. At the neurobiological level, <a href="#madan2017" class="cite">Madan et al. (2017)</a> demonstrated that arousal enhances item-level memory through amygdala activation while simultaneously impairing the hippocampal associative binding that links contextual details into a coherent episode. <a href="#cahill1998" class="cite">Cahill and McGaugh (1998)</a> showed that stress hormones strengthen consolidation of salient material while leaving peripheral encoding degraded. The subjective sense of vividness likely reflects the enhanced item encoding; the systematic errors reflect impaired associative binding. The memory feels complete because the brain fills gaps with plausible reconstructions held together by confidence rather than accuracy.</p>
+
+    <p><a href="#frinco2024" class="cite">Frinco et al. (2024)</a>, reviewing 37 longitudinal studies, found that consistency, vividness, and confidence dissociate across the literature, and that conflating them has produced much of the apparent contradiction in prior findings. <a href="#luminet2025" class="cite">Luminet and Cordonnier (2025)</a> argue that FBMs require multi-dimensional assessment and that their distinctiveness lies in phenomenology and social function rather than fidelity. <a href="#brewer2026" class="cite">Brewer (2026)</a> situates them as organizing structures of autobiographical meaning that derive their power from felt certainty. The evidence supports one conclusion: flashbulb memories are among the most confidently held and least corrected errors in human cognition. They feel like photographs, but the record shows otherwise.</p>
+  </section>
+
+  <!-- References -->
+  <section class="references-section" id="references">
+    <h2 class="section-title">Annotated Bibliography</h2>
+
+    <div class="ref-entry" id="brewer2026">
+      <div class="ref-citation">
+        Brewer, M. (2026). Up in a flash: On the narratological and epistemic aspects of flashbulb memories. <em>New Ideas in Psychology, 81</em>, Article 101233. <a href="https://doi.org/10.1016/j.newideapsych.2025.101233" target="_blank" rel="noopener">https://doi.org/10.1016/j.newideapsych.2025.101233</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A recent philosophical analysis argues that consequentiality, understood as a compound of personal and social dimensions, is a necessary but not sufficient condition for the formation of flashbulb memories. Brewer introduces the concepts of mnemonic reactivation and retroactive supersession to explain how flashbulb memories serve as organizing anchors within autobiographical consciousness, situating the phenomenon within broader debates about phenomenology versus mechanism nearly 50 years after Brown and Kulik's original study.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="brown1977">
+      <div class="ref-citation">
+        Brown, R., &amp; Kulik, J. (1977). Flashbulb memories. <em>Cognition, 5</em>(1), 73–99. <a href="https://doi.org/10.1016/0010-0277(77)90018-X" target="_blank" rel="noopener">https://doi.org/10.1016/0010-0277(77)90018-X</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        The foundational study coining the term "flashbulb memory," defined as vivid, detailed recollections of the circumstances in which one first learned of a surprising and consequential event. Using a questionnaire study of 80 Black and White Americans recalling political assassinations, Brown and Kulik proposed a special "Now Print!" encoding mechanism triggered by high surprise and consequentiality, arguing these memories were essentially photographic in their permanence and completeness.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="cahill1998">
+      <div class="ref-citation">
+        Cahill, L., &amp; McGaugh, J. L. (1998). Mechanisms of emotional arousal and lasting declarative memory. <em>Trends in Neurosciences, 21</em>(7), 294–299. <a href="https://doi.org/10.1016/S0166-2236(97)01214-9" target="_blank" rel="noopener">https://doi.org/10.1016/S0166-2236(97)01214-9</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A review of the neurobiological mechanisms by which emotional arousal strengthens declarative memory consolidation, with particular focus on the role of norepinephrine and amygdala activation in modulating hippocampal plasticity. This paper provides the mechanistic foundation for understanding why emotionally charged events like those triggering flashbulb memories may be encoded more robustly than neutral events, though it predates the literature distinguishing item-level enhancement from associative binding impairment.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="easterbrook1959">
+      <div class="ref-citation">
+        Easterbrook, J. A. (1959). The effect of emotion on cue utilization and the organization of behavior. <em>Psychological Review, 66</em>(3), 183–201. <a href="https://doi.org/10.1037/h0047707" target="_blank" rel="noopener">https://doi.org/10.1037/h0047707</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        The original theoretical statement of attentional narrowing proposes that high arousal reduces the range of environmental cues used during encoding. Under high-arousal conditions, attention focuses on central or goal-relevant stimuli at the expense of peripheral detail—a principle that directly explains why flashbulb memories capture some features of the reception context with apparent clarity while omitting others entirely.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="frinco2024">
+      <div class="ref-citation">
+        Frinco, R., Muzzulini, B., Tinti, C., Luminet, O., &amp; Schmidt, S. (2024). A review of longitudinal studies on flashbulb memories: Where we started, are, and are going? <em>Applied Cognitive Psychology, 38</em>(4), Article e4233. <a href="https://doi.org/10.1002/acp.4233" target="_blank" rel="noopener">https://doi.org/10.1002/acp.4233</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A systematic review synthesizes findings from over 37 longitudinal flashbulb memory studies, examining methodological variation in how consistency, vividness, confidence, and accuracy have been operationalized across nearly five decades of research. The review identifies best practices for future study design and highlights persistent inconsistencies in the literature, providing a comprehensive empirical map of what is and is not reliably established about flashbulb memory formation and retention.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="greenberg2004">
+      <div class="ref-citation">
+        Greenberg, D. L. (2004). President Bush's false 'flashbulb' memory of 9/11/01. <em>Applied Cognitive Psychology, 18</em>(3), 363–370. <a href="https://doi.org/10.1002/acp.1016" target="_blank" rel="noopener">https://doi.org/10.1002/acp.1016</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A case study demonstrating that President George W. Bush's publicly stated memory of first seeing footage of the first plane striking the World Trade Center was factually impossible, as no such footage was broadcast live. The paper illustrates that even memories held with great confidence and rehearsed repeatedly in public can be reconstructed rather than accurately preserved, challenging the assumption that high-profile, highly rehearsed flashbulb memories are immune to error.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="hirst2009">
+      <div class="ref-citation">
+        Hirst, W., Phelps, E. A., Buckner, R. L., Budson, A. E., Cuc, A., Gabrieli, J. D. E., Johnson, M. K., Lyle, K. B., Lustig, C., Mather, M., Meksin, R., Mitchell, K. J., Ochsner, K. N., Schacter, D. L., Simons, J. S., &amp; Vaidya, C. J. (2009). Long-term memory for the terrorist attack of September 11: Flashbulb memories, event memories, and the factors that influence their retention. <em>Journal of Experimental Psychology: General, 138</em>(2), 161–176. <a href="https://doi.org/10.1037/a0015527" target="_blank" rel="noopener">https://doi.org/10.1037/a0015527</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A large-scale, multi-site, longitudinal study collected flashbulb and event memory reports within one week of 9/11 and again at one and three years post-attack. The study found substantial inconsistency in flashbulb memories over three years, despite persistently high confidence ratings. Inconsistent memories were more likely to be repeated than corrected across assessments, establishing the groundwork for the 10-year follow-up.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="hirst2015">
+      <div class="ref-citation">
+        Hirst, W., Phelps, E. A., Meksin, R., Vaidya, C. J., Johnson, M. K., Mitchell, K. J., Buckner, R. L., Budson, A. E., Gabrieli, J. D. E., Lustig, C., Mather, M., Ochsner, K. N., Schacter, D. L., Simons, J. S., Lyle, K. B., Cuc, A. F., &amp; Olsson, A. (2015). A ten-year follow-up of a study of memory for the attack of September 11, 2001: Flashbulb memories and memories for flashbulb events. <em>Journal of Experimental Psychology: General, 144</em>(3), 604–623. <a href="https://doi.org/10.1037/xge0000055" target="_blank" rel="noopener">https://doi.org/10.1037/xge0000055</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        The longest longitudinal flashbulb memory study to date tracked 9/11 memories across four assessments over ten years. Rapid forgetting occurred within the first year, after which consistency stabilized, yet confidence remained high throughout the decade. Inconsistent memories were more likely to be repeated than corrected, indicating that erroneous flashbulb memories can become stable fixtures of autobiographical recall without external correction.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="kvavilashvili2009">
+      <div class="ref-citation">
+        Kvavilashvili, L., Mirani, J., Schlagman, S., Foley, K., &amp; Kornbrot, D. E. (2009). Consistency of flashbulb memories of September 11 over long delays: Implications for consolidation and wrong time slice hypotheses. <em>Journal of Memory and Language, 61</em>(4), 556–572. <a href="https://doi.org/10.1016/j.jml.2009.07.004" target="_blank" rel="noopener">https://doi.org/10.1016/j.jml.2009.07.004</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A test-retest study of 9/11 flashbulb memories collected shortly after the event and again at one, two, and three years examined whether inconsistencies arise from wrong time slice errors—that is, genuine memories of related events incorrectly attributed to the moment of first hearing the news. The study found moderate consistency that stabilized after the first year, providing support for the wrong time slice hypothesis as a partial explanation for the characteristic errors found in flashbulb memory research.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="luminet2025">
+      <div class="ref-citation">
+        Luminet, O., &amp; Cordonnier, A. (2025). Flashbulb memories. <em>Current Opinion in Psychology, 65</em>, Article 102079. <a href="https://doi.org/10.1016/j.copsyc.2025.102079" target="_blank" rel="noopener">https://doi.org/10.1016/j.copsyc.2025.102079</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A state-of-the-field review covering current debates on the operationalization of flashbulb memories, explanatory models, neuroimaging findings, clinical populations, and cultural variation. The authors argue that the field has shifted toward multidimensional assessment that incorporates consistency, vividness, and confidence, and that cognitive, emotional, and social factors must be considered jointly. The review situates flashbulb memories within collective memory research and highlights their relevance to legal testimony and social identity.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="madan2017">
+      <div class="ref-citation">
+        Madan, C. R., Fujiwara, E., Caplan, J. B., &amp; Sommer, T. (2017). Emotional arousal impairs association-memory: Roles of amygdala and hippocampus. <em>NeuroImage, 156</em>, 14–28. <a href="https://doi.org/10.1016/j.neuroimage.2017.04.065" target="_blank" rel="noopener">https://doi.org/10.1016/j.neuroimage.2017.04.065</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        An fMRI study shows that although emotional arousal enhances item-level memory, it also impairs the binding of item associations, a dissociation mediated by competing amygdala and hippocampal processes. This neurobiological finding directly explains the central paradox of flashbulb memories: emotional arousal at encoding may strengthen memory for the emotionally salient core event while weakening accurate contextual binding, producing memories that feel vivid and complete but contain systematic gaps and errors.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="mather2011">
+      <div class="ref-citation">
+        Mather, M., &amp; Sutherland, M. R. (2011). Arousal-biased competition in perception and memory. <em>Perspectives on Psychological Science, 6</em>(2), 114–133. <a href="https://doi.org/10.1177/1745691611400234" target="_blank" rel="noopener">https://doi.org/10.1177/1745691611400234</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A theoretical review proposes that arousal biases competitive selection processes in both perception and memory encoding, favoring goal-relevant or salient stimuli at the expense of goal-irrelevant ones. The arousal-biased competition model provides the cognitive architecture underlying attentional narrowing, explaining why high-arousal events—such as those producing flashbulb memories—yield strong encoding of central, emotionally salient features alongside impoverished encoding of peripheral contextual details.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="neisser1992">
+      <div class="ref-citation">
+        Neisser, U., &amp; Harsch, N. (1992). Phantom flashbulbs: False recollections of hearing the news about Challenger. In E. Winograd &amp; U. Neisser (Eds.), <em>Affect and accuracy in recall: Studies of "flashbulb" memories</em> (pp. 9–31). Cambridge University Press. <a href="https://doi.org/10.1017/CBO9780511664069.003" target="_blank" rel="noopener">https://doi.org/10.1017/CBO9780511664069.003</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        The most influential direct empirical challenge to Brown and Kulik's accuracy claim, collecting accounts of hearing about the Challenger explosion within 24 hours of the event and retesting the same participants 2.5 years later. Despite mean confidence ratings of 4.17 out of 5, accuracy scores averaged only 2.95 out of 7, with 25% of participants scoring zero on all major attributes. Showing participants their original reports produced surprise but not memory recovery, suggesting the original memories had been entirely replaced rather than temporarily inaccessible.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="talarico2003">
+      <div class="ref-citation">
+        Talarico, J. M., &amp; Rubin, D. C. (2003). Confidence, not consistency, characterizes flashbulb memories. <em>Psychological Science, 14</em>(5), 455–461. <a href="https://doi.org/10.1111/1467-9280.02453" target="_blank" rel="noopener">https://doi.org/10.1111/1467-9280.02453</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A controlled comparison of 9/11 flashbulb memories against matched everyday memories collected one day after the attack and retested at 1, 6, and 32 weeks. Consistency declined at equivalent rates for both memory types over time, but confidence in the flashbulb memories remained significantly higher throughout, diverging from the confidence in everyday memories, which declined alongside consistency. The finding that flashbulbs and everyday memories are structurally equivalent in accuracy but differ in subjective phenomenology became a cornerstone of the revisionary account of the phenomenon.
+      </div>
+    </div>
+
+    <div class="ref-entry" id="talarico2007">
+      <div class="ref-citation">
+        Talarico, J. M., &amp; Rubin, D. C. (2007). Flashbulb memories are special after all; in phenomenology, not accuracy. <em>Applied Cognitive Psychology, 21</em>(5), 557–578. <a href="https://doi.org/10.1002/acp.1293" target="_blank" rel="noopener">https://doi.org/10.1002/acp.1293</a>
+      </div>
+      <div class="ref-annotation">
+        <span class="annot-label">Annotation</span>
+        A follow-up to Talarico and Rubin's (2003) study extending the longitudinal tracking to approximately one year and elaborating the argument that flashbulb memories are phenomenologically distinctive without being objectively more accurate. The paper formally articulates the revisionary position: what makes flashbulb memories special is not a unique encoding mechanism or superior accuracy, but a persistent subjective quality of vividness, recollective experience, and belief in accuracy that ordinary memories do not maintain over equivalent delays.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="page-wrap">
+  <p>Riddles, A., Daniels, B., McDermid, I., &amp; Atkins, J. (2026). <em>Flashbulb memories: Vivid, confident, and surprisingly fallible.</em> University of Central Oklahoma, Memory Fair.</p>
+</footer>
+
+</body>
+</html>
